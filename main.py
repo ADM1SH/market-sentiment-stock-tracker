@@ -3,12 +3,20 @@
 Usage: python main.py AAPL
 """
 import sys
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 
 from correlate import correlate
 from scrape_news import fetch_headlines
 from sentiment import score_headlines
+
+# ADM UI Kit v3.0 "Archive" chart style. The file is next to this script, so the path works from any folder.
+plt.style.use(str(Path(__file__).with_name("adm.mplstyle")))
+
+# Kit chart colours, in fixed order.
+SENTIMENT_COLOR = "#2D5BC4"  # chart-1
+PRICE_COLOR = "#B07D00"      # chart-2
 
 
 def run(ticker: str):
@@ -21,12 +29,17 @@ def run(ticker: str):
 
     if len(merged) > 1:
         fig, ax1 = plt.subplots(figsize=(9, 4))
-        ax1.plot(merged["date"], merged["sentiment"], color="tab:blue", marker="o", label="Sentiment")
-        ax1.set_ylabel("Avg. sentiment", color="tab:blue")
+        ax1.plot(merged["date"], merged["sentiment"], color=SENTIMENT_COLOR, marker="o", label="Sentiment")
+        ax1.set_ylabel("Avg. sentiment")
         ax2 = ax1.twinx()
-        ax2.plot(merged["date"], merged["pct_change"], color="tab:red", marker="x", label="Price % change")
-        ax2.set_ylabel("Price % change", color="tab:red")
-        plt.title(f"{ticker}: headline sentiment vs. price movement")
+        ax2.plot(merged["date"], merged["pct_change"], color=PRICE_COLOR, marker="x", label="Price % change")
+        ax2.set_ylabel("Price % change")
+        ax2.grid(False)  # one grid only, from the left axis
+        ax2.spines["right"].set_visible(True)
+        plt.title(f"{ticker}: headline sentiment vs. price movement", pad=26)
+        # Axis labels stay in text colours, so a legend tells the two lines apart.
+        ax1.legend(handles=ax1.get_lines() + ax2.get_lines(), loc="lower left",
+                   bbox_to_anchor=(0, 1), ncol=2, borderaxespad=0.2)
         fig.tight_layout()
         fig.savefig(f"output/{ticker}_sentiment_vs_price.png")
         print(f"Chart saved to output/{ticker}_sentiment_vs_price.png")

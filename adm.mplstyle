@@ -1,0 +1,38 @@
+# ADM UI Kit v3.0 "Archive" style for matplotlib (light). Use: plt.style.use("adm.mplstyle")
+# Colours come from the kit tokens. Charts use chart-1 to chart-5 in order. A sixth series folds into Other.
+figure.facecolor: FFFEFA
+figure.edgecolor: FFFEFA
+savefig.facecolor: FFFEFA
+savefig.edgecolor: FFFEFA
+axes.facecolor: FFFEFA
+axes.edgecolor: 13211D
+axes.linewidth: 1.0
+axes.labelcolor: 4A5551
+axes.titlecolor: 13211D
+axes.titlesize: 14
+axes.titleweight: 600
+axes.titlelocation: left
+axes.titlepad: 12
+axes.labelsize: 10
+axes.grid: True
+axes.axisbelow: True
+axes.spines.top: False
+axes.spines.right: False
+axes.prop_cycle: cycler('color', ['2D5BC4', 'B07D00', '7A52B8', 'D7261E', '00897B'])
+grid.color: D2CBB8
+grid.linewidth: 0.8
+grid.alpha: 1.0
+xtick.color: 4A5551
+ytick.color: 4A5551
+xtick.labelcolor: 4A5551
+ytick.labelcolor: 4A5551
+text.color: 13211D
+font.family: sans-serif
+font.sans-serif: IBM Plex Sans, Helvetica Neue, Helvetica, Arial, DejaVu Sans
+font.monospace: IBM Plex Mono, Menlo, DejaVu Sans Mono
+font.size: 10
+legend.frameon: False
+legend.labelcolor: 13211D
+lines.linewidth: 1.5
+patch.linewidth: 0
+image.cmap: cividis
