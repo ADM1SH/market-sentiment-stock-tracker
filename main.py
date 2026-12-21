@@ -11,7 +11,7 @@ from correlate import correlate
 from scrape_news import fetch_headlines
 from sentiment import score_headlines
 
-# ADM UI Kit v3.0 "Archive" chart style. The file is next to this script, so the path works from any folder.
+# ADM UI Kit v3.1.1 "Archive" chart style. The file is next to this script, so the path works from any folder.
 plt.style.use(str(Path(__file__).with_name("adm.mplstyle")))
 
 # Kit chart colours, in fixed order.

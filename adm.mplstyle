@@ -1,4 +1,4 @@
-# ADM UI Kit v3.0 "Archive" style for matplotlib (light). Use: plt.style.use("adm.mplstyle")
+# ADM UI Kit v3.1.1 "Archive" style for matplotlib (light). Use: plt.style.use("adm.mplstyle")
 # Colours come from the kit tokens. Charts use chart-1 to chart-5 in order. A sixth series folds into Other.
 figure.facecolor: FFFEFA
 figure.edgecolor: FFFEFA
